@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>내 차 찾기 3초 진단 | 신차 상담</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#05141f;color:#fff;word-break:keep-all;line-height:1.5}
+main{max-width:480px;margin:0 auto}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 24px calc(36px + env(safe-area-inset-bottom));position:relative;overflow:hidden}
+section[hidden]{display:none}
+#s0{justify-content:flex-start;padding-top:0}
+.hero{display:block;width:calc(100% + 48px);margin:0 -24px;height:50svh;object-fit:cover;object-position:50% 70%;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+#s0 h1{font-size:32px}
+small{color:#9fd6ff;font-weight:700;font-size:14px}
+h1{font-size:36px;line-height:1.28;margin:12px 0 16px}
+h2{font-size:27px;margin-bottom:20px}
+p{color:#c6d2da}
+button,.btn{display:block;width:100%;border:0;border-radius:4px;padding:17px;margin-top:10px;font:700 17px inherit;font-family:inherit;text-align:center;text-decoration:none;cursor:pointer;background:#fff;color:#05141f}
+.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);text-align:left}
+.bar{display:flex;gap:6px;position:absolute;top:24px;left:24px;right:24px}
+.bar i{flex:1;height:3px;background:#ffffff2b}.bar i.on{background:#fff}
+#car{font-size:44px;font-weight:900;margin:8px 0 12px;line-height:1.2}
+.kk{background:#fee500}
+.n{font-size:12px;color:#8496a3;margin-top:18px}
+</style></head><body><main>
+<section id="s0"><img class="hero" src="hero.jpg" alt="전시장에 있는 셀토스와 스포티지">
+<small>신차 상담 · 영업 18년</small><h1>견적서 받기 전에,<br>3번만 눌러보세요</h1><p>나에게 맞는 차부터 좁히고, 견적까지 비교해 드립니다.</p>
+<button id="go">내 차 찾기</button></section>
+<section id="q" hidden><div class="bar"><i></i><i></i><i></i></div><h2 id="qt"></h2><div id="qa"></div></section>
+<section id="r" hidden><small>먼저 살펴볼 차</small><div id="car"></div><p id="why"></p>
+<a class="btn" href="tel:01089858021" target="_blank">전화로 견적 받기</a><a class="btn kk" id="sms" target="_blank" href="sms:01089858021">문자로 견적 보내기</a>
+<p style="text-align:center;margin-top:14px;font-size:22px;font-weight:700;user-select:all">010-8985-8021</p>
+<button class="ghost" id="again" style="text-align:center">다시 해보기</button>
+<p class="n">간단한 참고용 안내입니다. 가격·혜택·사양은 상담 시점에 다시 확인합니다.<br>기아 공식 홈페이지가 아닌 영업 담당자 개인 상담 페이지입니다.</p></section>
+</main>
+<script>
+const Q=[["차를 주로 어디에 쓰세요?",["가족과 이동","출퇴근·일상","사업·짐 싣기"]],["보통 몇 명이 타세요?",["1~2명","3~5명","6명 이상"]],["전기차도 괜찮으세요?",["네, 좋아요","아직은 아니에요"]]];
+let a=[];const $=id=>document.getElementById(id),show=id=>['s0','q','r'].forEach(x=>$(x).hidden=x!==id);
+function ask(){const [t,o]=Q[a.length];$('qt').textContent=t;$('qa').innerHTML='';document.querySelectorAll('.bar i').forEach((e,i)=>e.className=i<=a.length?'on':'');
+o.forEach((x,i)=>{const b=document.createElement('button');b.className='ghost';b.textContent=x;b.onclick=()=>{a.push(i);a.length<3?ask():result();};$('qa').appendChild(b);});}
+function result(){const [use,n,ev]=a;let r;
+if(use===2)r=ev===0?["PV5 카고","짐을 싣는 일이 많다면 전기 상용 모델부터 보세요."]:["상담이 필요해요","싣는 짐과 주행 거리를 듣고 맞는 차를 찾아드립니다."];
+else if(n===2)r=["카니발","여러 명이 함께 타면 좌석 구성이 먼저입니다."];
+else if(ev===0)r=["EV5","전기 SUV부터 비교해 보세요. 충전 환경도 같이 확인합니다."];
+else if(n===1)r=["쏘렌토","가족이 타는 SUV라면 먼저 앉아보고 비교하세요."];
+else r=["스포티지","혼자나 둘이 쓰는 SUV로 먼저 살펴보세요."];
+$('sms').href='sms:01089858021?&body='+encodeURIComponent('견적 문의드립니다. 관심 차종: '+r[0]);$('car').textContent=r[0];$('why').textContent=r[1];show('r');}
+$('go').onclick=()=>{a=[];show('q');ask();};$('again').onclick=()=>{a=[];show('s0');};
+</script></body></html>
